@@ -1,0 +1,58 @@
+# ===============================
+# Maven
+# ===============================
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Dependency-Check
+dependency-check-report.html
+dependency-check-report.xml
+dependency-check-data/
+
+# ===============================
+# IDEs
+# ===============================
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# VS Code
+.vscode/
+
+# ===============================
+# Logs
+# ===============================
+*.log
+
+# ===============================
+# OS files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Environment / Secrets
+# ===============================
+application.properties
+application.yml
+*.env
+
+# ===============================
+# Node (por si hay frontend)
+# ===============================
+node_modules/
+
+# ===============================
+# Docker
+# ===============================
+*.tar
