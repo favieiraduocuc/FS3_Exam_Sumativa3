@@ -1,0 +1,493 @@
+{
+	"info": {
+		"_postman_id": "613371b9-fa9d-406b-8503-7c769c426c2c",
+		"name": "Labs Microservice - Oracle 21c (CRUD + Queries) Examenes Final",
+		"description": "Colección para probar Usuarios, Laboratorios y Resultados de Análisis",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "19184078",
+		"_collection_link": "https://fabianvieira.postman.co/workspace/Fullstack-3~f152d56c-1202-46e4-9a35-9ea904b68f32/collection/19184078-613371b9-fa9d-406b-8503-7c769c426c2c?action=share&source=collection_link&creator=19184078"
+	},
+	"item": [
+		{
+			"name": "Usuarios",
+			"item": [
+				{
+					"name": "Listar usuarios",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": {
+								"password": "Secreta#2025",
+								"username": "tonce11@empresa.com"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/usuarios"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener usuario por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/usuarios/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear usuario",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": {
+								"password": "Secreta#2025",
+								"username": "tonce11@empresa.com"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Juantonce\",\n  \"email\": \"toncejuan11@empresa.com\",\n  \"password\": \"Secreta#2025\",\n  \"rol\": \"ADMIN\",\n  \"activo\": \"S\",\n  \"telefono\": \"+56980809054\"\n}\n"
+						},
+						"url": "{{baseUrl}}/api/usuarios"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar usuario",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Usuario Actualizado\",\n  \"rol\": \"ADMIN\",\n  \"telefono\": \"+56980809054\",\n  \"password\": \"Secreta#20251\"\n}\n"
+						},
+						"url": "{{baseUrl}}/api/usuarios/27"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/usuarios/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos Strategy",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": {
+								"password": "Secreta#2025",
+								"username": "tonce11@empresa.com"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/usuarios"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar activos Strategy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios?tipo=ACTIVOS",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"usuarios"
+							],
+							"query": [
+								{
+									"key": "tipo",
+									"value": "ACTIVOS"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar por rol Strategy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios?tipo=POR_ROL&rol=ADMIN",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"usuarios"
+							],
+							"query": [
+								{
+									"key": "tipo",
+									"value": "POR_ROL"
+								},
+								{
+									"key": "rol",
+									"value": "ADMIN"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Laboratorios",
+			"item": [
+				{
+					"name": "Listar laboratorios",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/laboratorios"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener laboratorio por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/laboratorios/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear laboratorio",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Nuevo Lab\",\n  \"direccion\": \"Calle 123\",\n  \"telefono\": \"+56 2 4444 5555\",\n  \"activo\": \"S\"\n}"
+						},
+						"url": "{{baseUrl}}/api/laboratorios"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar laboratorio",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Lab Ajustado\",\n  \"activo\": \"S\"\n}"
+						},
+						"url": "{{baseUrl}}/api/laboratorios/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar laboratorio",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"message\": \"Laboratorio desactivado (ACTIVO='N').\",\r\n  \"laboratorio\": {\r\n    \"idLab\": 5,\r\n    \"nombre\": \"BioLab Norte\",\r\n    \"direccion\": \"Av. Central 200\",\r\n    \"telefono\": \"+56 9 4444 5555\",\r\n    \"activo\": \"N\"\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/labs/5/estado?activo=N",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"labs",
+								"5",
+								"estado"
+							],
+							"query": [
+								{
+									"key": "activo",
+									"value": "N"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar por activo",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/laboratorios?activo=S",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"laboratorios"
+							],
+							"query": [
+								{
+									"key": "activo",
+									"value": "S"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Resultados",
+			"item": [
+				{
+					"name": "Listar resultados",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/resultados"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener resultado por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/resultados/30"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener resultado por UsuarioID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/resultados/30"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear resultado",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idLab\": 1,\n  \"idUsuario\": 2,\n  \"fechaResultado\": \"2025-10-15\",\n  \"tipo\": \"PCR\",\n  \"valor\": \"Negativo\",\n  \"unidad\": \"2\",\n  \"observacion\": \"Prueba de control\",\n  \"descripcion\":\"hola\",\n  \"fecha_analisis\":\"2025-10-15\",\n  \"resultado\": \"hola\"\n}"
+						},
+						"url": "{{baseUrl}}/api/resultados"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar resultado",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tipo\": \"PCR-RT\",\n  \"valor\": \"Negativo\"\n}"
+						},
+						"url": "{{baseUrl}}/api/resultados/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar resultado",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/resultados/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar por laboratorio",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": "{{baseUrl}}/api/resultados/lab/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar por fecha entre",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/resultados/entre?desde=2025-10-01&hasta=2025-10-31",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"resultados",
+								"entre"
+							],
+							"query": [
+								{
+									"key": "desde",
+									"value": "2025-10-01"
+								},
+								{
+									"key": "hasta",
+									"value": "2025-10-31"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "AUTH",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "{{contentType}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"tonce11@empresa.com\",\n  \"password\": \"Secreta#2025\"\n}\n"
+						},
+						"url": "{{baseUrl}}/api/auth/login"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "contentType",
+			"value": "application/json"
+		}
+	]
+}

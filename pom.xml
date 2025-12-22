@@ -18,6 +18,9 @@
 
   <properties>
     <java.version>17</java.version>
+
+    <!-- ✅ Para que SonarQube lea el reporte XML de JaCoCo -->
+    <sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
   </properties>
 
   <dependencyManagement>
@@ -108,44 +111,68 @@
       <scope>runtime</scope>
       <optional>true</optional>
     </dependency>
-    
-    <dependency>
-	    <groupId>org.projectlombok</groupId>
-	    <artifactId>lombok</artifactId>
-	    <version>1.18.32</version> <!-- o la última estable -->
-	    <scope>provided</scope>
-	</dependency>
 
-    <!-- Test -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.32</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- TEST ✅ -->
+    <!-- ========================= -->
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.junit.vintage</groupId>
+          <artifactId>junit-vintage-engine</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
-       <!-- JWT -->
+
+    <!-- Importante para tests con Spring Security -->
     <dependency>
-	  <groupId>io.jsonwebtoken</groupId>
-	  <artifactId>jjwt-api</artifactId>
-	  <version>0.12.6</version>
-	</dependency>
-	<dependency>
-	  <groupId>io.jsonwebtoken</groupId>
-	  <artifactId>jjwt-impl</artifactId>
-	  <version>0.12.6</version>
-	  <scope>runtime</scope>
-	</dependency>
-	<dependency>
-	  <groupId>io.jsonwebtoken</groupId>
-	  <artifactId>jjwt-jackson</artifactId>
-	  <version>0.12.6</version>
-	  <scope>runtime</scope>
-	</dependency>
-	
-	<dependency>
-	  <groupId>org.springframework.boot</groupId>
-	  <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-	</dependency>
-	
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- H2 solo para tests (evita Oracle al ejecutar mvn test) -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- JWT -->
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-api</artifactId>
+      <version>0.12.6</version>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-impl</artifactId>
+      <version>0.12.6</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-jackson</artifactId>
+      <version>0.12.6</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+    </dependency>
+
   </dependencies>
 
   <build>
@@ -159,22 +186,43 @@
         </configuration>
       </plugin>
 
+      <!-- ✅ asegura ejecución JUnit 5 / Mockito consistente -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <useModulePath>false</useModulePath>
+        </configuration>
+      </plugin>
+
+      <!-- ✅ JaCoCo: genera jacoco.exec + jacoco.xml (para Sonar) -->
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
         <version>0.8.10</version>
         <executions>
           <execution>
+            <id>prepare-agent</id>
             <goals>
               <goal>prepare-agent</goal>
             </goals>
           </execution>
+
           <execution>
             <id>report</id>
             <phase>verify</phase>
             <goals>
               <goal>report</goal>
             </goals>
+            <configuration>
+              <!-- 👇 sin esto a veces Sonar queda “Coverage not computed” -->
+              <outputDirectory>${project.build.directory}/site/jacoco</outputDirectory>
+              <formats>
+                <format>XML</format>
+                <format>HTML</format>
+              </formats>
+            </configuration>
           </execution>
         </executions>
       </plugin>
